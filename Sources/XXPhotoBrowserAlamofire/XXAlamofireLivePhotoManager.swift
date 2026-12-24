@@ -202,7 +202,7 @@ import XXPhotoBrowser
     }
 
     private func filePath(with url: URL, ext: String) -> String {
-        fileDirectory + "/" + url.absoluteString.xx_md5 + "." + ext
+        fileDirectory + "/" + url.absoluteString.xx_sha256 + "." + ext
     }
 
     private func isBundlePath(_ path: String) -> Bool { path.hasPrefix(Bundle.main.bundlePath) }

@@ -379,15 +379,10 @@ public final class XXLivePhotoManager {
                              completion: (String?, Error?) -> Void) {
         var outPath: String
         var type: CFString
-        if #available(iOS 14.0, *) {
-            let identifiers = (CGImageDestinationCopyTypeIdentifiers() as? [String]) ?? []
-            if identifiers.contains(UTType.heic.identifier) {
-                type = UTType.heic.identifier as CFString
-                outPath = outImageHeicPath
-            } else {
-                type = UTType.jpeg.identifier as CFString
-                outPath = outImageJpegPath
-            }
+        let identifiers = (CGImageDestinationCopyTypeIdentifiers() as? [String]) ?? []
+        if identifiers.contains(UTType.heic.identifier) {
+            type = UTType.heic.identifier as CFString
+            outPath = outImageHeicPath
         } else {
             type = UTType.jpeg.identifier as CFString
             outPath = outImageJpegPath
@@ -455,13 +450,9 @@ public final class XXLivePhotoManager {
 
     private func loadTracks(of asset: AVAsset, mediaType: AVMediaType,
                             completion: @escaping (Result<[AVAssetTrack], Error>) -> Void) {
-        if #available(iOS 15.0, *) {
-            asset.loadTracks(withMediaType: mediaType) { tracks, err in
-                if let err { completion(.failure(err)) }
-                else { completion(.success(tracks ?? [])) }
-            }
-        } else {
-            completion(.success(asset.tracks(withMediaType: mediaType)))
+        asset.loadTracks(withMediaType: mediaType) { tracks, err in
+            if let err { completion(.failure(err)) }
+            else { completion(.success(tracks ?? [])) }
         }
     }
 

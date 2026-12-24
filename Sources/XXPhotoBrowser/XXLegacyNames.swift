@@ -176,8 +176,8 @@ public extension UIScrollView {
 }
 
 public extension String {
-    @available(*, deprecated, renamed: "xx_md5")
-    var gk_md5: String { xx_md5 }
+    @available(*, deprecated, renamed: "xx_sha256")
+    var gk_md5: String { xx_sha256 }
 }
 
 // MARK: - 旧播放器协议方法名

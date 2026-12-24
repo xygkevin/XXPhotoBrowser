@@ -19,10 +19,6 @@ open class XXPhotoBrowserHandler: NSObject {
 
     /// 截图
     public var captureImage: UIImage?
-    /// 状态栏显示模式
-    public var statusBarAppearance = true
-    /// 原始状态栏样式
-    public var originStatusBarStyle: UIStatusBarStyle = .default
     /// 状态栏显示隐藏处理
     public var isStatusBarShowing = false
     /// 记录browser是否显示
@@ -40,18 +36,7 @@ open class XXPhotoBrowserHandler: NSObject {
     internal var hasPlayBtn = false
     internal var hasLiveMarkView = false
 
-    public override init() {
-        super.init()
-        initValue()
-    }
-
-    private func initValue() {
-        originStatusBarStyle = UIApplication.shared.statusBarStyle
-        let info = Bundle.main.infoDictionary
-        let hasKey = info?.keys.contains("UIViewControllerBasedStatusBarAppearance") ?? false
-        let appearance = (info?["UIViewControllerBasedStatusBarAppearance"] as? Bool) ?? false
-        statusBarAppearance = (hasKey && appearance) || !hasKey
-    }
+    public override init() { super.init() }
 
     // MARK: - 显示
 
@@ -255,7 +240,7 @@ open class XXPhotoBrowserHandler: NSObject {
             if !screenBounds.intersects(originRect) { hasOrigin = false }
         }
         if !hasOrigin {
-            if let dismissCenter {
+            if dismissCenter != nil {
                 photoView.transform = panTransform
                 photoView.center = panCenter
             }
@@ -278,7 +263,7 @@ open class XXPhotoBrowserHandler: NSObject {
         sourceRect.origin.y += photoView.scrollView.contentOffset.y
 
         // 测量完目标 rect 后恢复手势状态，动画块内再与 transform 一起复位，避免首帧跳变
-        if let dismissCenter {
+        if dismissCenter != nil {
             photoView.transform = panTransform
             photoView.center = panCenter
         }
@@ -350,9 +335,6 @@ open class XXPhotoBrowserHandler: NSObject {
         }
 
         browser.removeRotationObserver()
-        if !statusBarAppearance {
-            UIApplication.shared.statusBarStyle = originStatusBarStyle
-        }
         isDismiss = true
 
         if configure.isPush {

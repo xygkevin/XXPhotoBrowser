@@ -38,9 +38,7 @@ open class XXDefaultCoverView: NSObject, XXCoverViewProtocol {
         page.hidesForSinglePage = true
         page.isHidden = true
         page.isEnabled = false
-        if #available(iOS 14.0, *) {
-            page.backgroundStyle = .minimal
-        }
+        page.backgroundStyle = .minimal
         return page
     }()
 

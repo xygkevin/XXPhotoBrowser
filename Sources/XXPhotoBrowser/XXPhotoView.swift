@@ -78,9 +78,7 @@ open class XXPhotoView: UIView, UIScrollViewDelegate {
         sv.isMultipleTouchEnabled = true
         sv.showsVerticalScrollIndicator = false
         sv.showsHorizontalScrollIndicator = false
-        if #available(iOS 11.0, *) {
-            sv.contentInsetAdjustmentBehavior = .never
-        }
+        sv.contentInsetAdjustmentBehavior = .never
         return sv
     }()
 

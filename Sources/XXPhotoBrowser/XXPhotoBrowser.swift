@@ -36,11 +36,7 @@ open class XXPhotoBrowser: UIViewController {
         if configure.isPush && configure.isPopGestureEnabled {
             sv.xx_gestureHandleEnabled = true
         }
-        if #available(iOS 11.0, *) {
-            sv.contentInsetAdjustmentBehavior = .never
-        } else {
-            automaticallyAdjustsScrollViewInsets = false
-        }
+        sv.contentInsetAdjustmentBehavior = .never
         return sv
     }()
 
@@ -207,16 +203,12 @@ open class XXPhotoBrowser: UIViewController {
 
     private func setIsStatusBarShow(_ show: Bool) {
         isStatusBarShow = show
-        if handler.statusBarAppearance {
-            setNeedsStatusBarAppearanceUpdate()
-        }
+        setNeedsStatusBarAppearanceUpdate()
     }
 
     private func setStatusBarStyle(_ style: UIStatusBarStyle) {
         statusBarStyle = style
-        if handler.statusBarAppearance {
-            setNeedsStatusBarAppearanceUpdate()
-        }
+        setNeedsStatusBarAppearanceUpdate()
     }
 
     // MARK: - 系统方法

@@ -9,7 +9,7 @@
 import Foundation
 import UIKit
 import PhotosUI
-import CommonCrypto
+import CryptoKit
 
 internal final class XXSystemLivePhotoManager: NSObject, XXLivePhotoProtocol {
 
@@ -204,7 +204,7 @@ internal final class XXSystemLivePhotoManager: NSObject, XXLivePhotoProtocol {
     private func isBundlePath(_ path: String) -> Bool { path.hasPrefix(Bundle.main.bundlePath) }
 
     private func filePath(with url: URL, ext: String) -> String {
-        fileDirectory + "/" + url.absoluteString.xx_md5 + "." + ext
+        fileDirectory + "/" + url.absoluteString.xx_sha256 + "." + ext
     }
 }
 
@@ -232,16 +232,12 @@ extension XXSystemLivePhotoManager: PHLivePhotoViewDelegate {
     }
 }
 
-// MARK: - MD5
+// MARK: - SHA256
 
-// 仅用于将 URL 映射为稳定的本地缓存文件名（非安全用途），与原 Objective-C 版本保持一致。
+// 仅用于将 URL 映射为稳定的本地缓存文件名（非安全用途）。
 public extension String {
-    var xx_md5: String {
+    var xx_sha256: String {
         guard let data = data(using: .utf8) else { return "" }
-        var digest = [UInt8](repeating: 0, count: Int(CC_MD5_DIGEST_LENGTH))
-        withUnsafeMutableBytes(of: &digest) { buf in
-            _ = CC_MD5((data as NSData).bytes, CC_LONG(data.count), buf.baseAddress)
-        }
-        return digest.map { String(format: "%02x", $0) }.joined()
+        return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 }
